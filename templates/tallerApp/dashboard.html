@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard - Taller Mecánico</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        body {
+            background-image: url("{% static 'img/man-362150_1280.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .dashboard-header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .dashboard-header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+
+        .dashboard-header p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+
+        .stats-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border-left: 5px solid;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .stats-card.blue { border-left-color: #3498db; }
+        .stats-card.green { border-left-color: #2ecc71; }
+        .stats-card.orange { border-left-color: #e67e22; }
+        .stats-card.purple { border-left-color: #9b59b6; }
+
+        .stats-card .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .stats-card.blue .icon { color: #3498db; }
+        .stats-card.green .icon { color: #2ecc71; }
+        .stats-card.orange .icon { color: #e67e22; }
+        .stats-card.purple .icon { color: #9b59b6; }
+
+        .stats-card h3 {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .stats-card .number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #34495e;
+        }
+
+        .quick-actions {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .quick-actions h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .action-btn {
+            display: inline-block;
+            padding: 15px 30px;
+            margin: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+            color: white;
+        }
+
+        .action-btn i {
+            margin-right: 8px;
+        }
+
+        header {
+            background: rgba(44, 62, 80, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navigation a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        .navigation a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1 class="text-white mb-0" style="font-size: 1.5rem;">🏠 Gestión de Taller Mecánico</h1>
+                <nav class="navigation">
+                    <a href="{% url 'home' %}"><i class="fas fa-home"></i> Inicio</a>
+                    <a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1><i class="fas fa-user-circle"></i> Bienvenido, {{ user.username }}</h1>
+            <p>Panel de control del sistema de gestión de taller mecánico</p>
+        </div>
+
+        <div class="row">
+            <div class="col-md-3">
+                <div class="stats-card blue" onclick="window.location.href='{% url 'clientes' %}'">
+                    <div class="icon"><i class="fas fa-users"></i></div>
+                    <h3>Clientes</h3>
+                    <div class="number" id="clientes-count">{{ total_clientes|default:0 }}</div>
+                    <p class="text-muted mb-0">Total registrados</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="stats-card green" onclick="window.location.href='{% url 'vehiculos' %}'">
+                    <div class="icon"><i class="fas fa-car"></i></div>
+                    <h3>Vehículos</h3>
+                    <div class="number" id="vehiculos-count">{{ total_vehiculos|default:0 }}</div>
+                    <p class="text-muted mb-0">Total registrados</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="stats-card orange" onclick="window.location.href='{% url 'serviciosGTM' %}'">
+                    <div class="icon"><i class="fas fa-wrench"></i></div>
+                    <h3>Servicios</h3>
+                    <div class="number" id="servicios-count">{{ total_servicios|default:0 }}</div>
+                    <p class="text-muted mb-0">Total realizados</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="stats-card purple" onclick="window.location.href='{% url 'repuestos' %}'">
+                    <div class="icon"><i class="fas fa-cog"></i></div>
+                    <h3>Repuestos</h3>
+                    <div class="number" id="repuestos-count">{{ total_repuestos|default:0 }}</div>
+                    <p class="text-muted mb-0">En inventario</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="quick-actions">
+            <h2><i class="fas fa-bolt"></i> Acciones Rápidas</h2>
+            <div class="text-center">
+                <a href="{% url 'clientes' %}" class="action-btn">
+                    <i class="fas fa-user-plus"></i> Nuevo Cliente
+                </a>
+                <a href="{% url 'vehiculos' %}" class="action-btn">
+                    <i class="fas fa-car-side"></i> Nuevo Vehículo
+                </a>
+                <a href="{% url 'servicio_nuevo' %}" class="action-btn">
+                    <i class="fas fa-tools"></i> Nuevo Servicio
+                </a>
+                <a href="{% url 'repuestos' %}" class="action-btn">
+                    <i class="fas fa-box"></i> Nuevo Repuesto
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    <script>
+        // Animación de números para las estadísticas
+        function animateNumber(element, target) {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = Math.floor(target);
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 30);
+        }
+
+        // Animación de números con datos reales
+        document.addEventListener('DOMContentLoaded', function() {
+            // Obtener valores reales del HTML
+            const clientesCount = parseInt(document.getElementById('clientes-count').textContent) || 0;
+            const vehiculosCount = parseInt(document.getElementById('vehiculos-count').textContent) || 0;
+            const serviciosCount = parseInt(document.getElementById('servicios-count').textContent) || 0;
+            const repuestosCount = parseInt(document.getElementById('repuestos-count').textContent) || 0;
+            
+            // Animar los números
+            setTimeout(() => {
+                animateNumber(document.getElementById('clientes-count'), clientesCount);
+                animateNumber(document.getElementById('vehiculos-count'), vehiculosCount);
+                animateNumber(document.getElementById('servicios-count'), serviciosCount);
+                animateNumber(document.getElementById('repuestos-count'), repuestosCount);
+            }, 500);
+
+            // Agregar efecto de carga
+            const cards = document.querySelectorAll('.stats-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+
+</html>

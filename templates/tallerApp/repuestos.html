@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Repuestos | Taller Mecánico</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/repuesto.css' %}">
+    <style>
+        body {
+            background-image: url("{% static 'img/man-362150_1280.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        header {
+            background: rgba(44, 62, 80, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        header h1 {
+            color: white;
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        .nav-link-custom {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        .nav-link-custom:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #34495e;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-control-custom {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control-custom:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .btn-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            margin-right: 5px;
+        }
+
+        .btn-edit:hover {
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .btn-delete:hover {
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .search-box {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 12px 45px 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7f8c8d;
+        }
+
+        .table-custom {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .table-custom thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .table-custom th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .table-custom td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .table-custom tbody tr {
+            transition: background 0.3s ease;
+        }
+
+        .table-custom tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .img-repuesto {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .badge-stock {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge-stock.alto {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .badge-stock.medio {
+            background: #f39c12;
+            color: white;
+        }
+
+        .badge-stock.bajo {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #7f8c8d;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .modal-delete {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content-delete {
+            background: white;
+            margin: 15% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+                <h1><i class="fas fa-cog"></i> Gestión de Repuestos</h1>
+                <nav>
+                    <a href="{% url 'home' %}" class="nav-link-custom"><i class="fas fa-home"></i> Inicio</a>
+                    <a href="{% url 'serviciosGTM' %}" class="nav-link-custom"><i class="fas fa-wrench"></i> Servicios</a>
+                    <a href="{% url 'clientes' %}" class="nav-link-custom"><i class="fas fa-users"></i> Clientes</a>
+                    <a href="{% url 'vehiculos' %}" class="nav-link-custom"><i class="fas fa-car"></i> Vehículos</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Formulario de registro/edición de repuestos -->
+        <section>
+            <h2>
+                <i class="fas fa-{% if repuesto_editar %}edit{% else %}plus-circle{% endif %}"></i> 
+                {% if repuesto_editar %}Editar Repuesto{% else %}Registrar Nuevo Repuesto{% endif %}
+            </h2>
+            <form method="POST" enctype="multipart/form-data" id="repuestoForm" action="{% url 'repuestos' %}">
+                {% csrf_token %}
+                
+                {% if form.errors %}
+                <div class="alert alert-danger" role="alert" style="background: #f8d7da; color: #721c24; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #f5c6cb;">
+                    <strong><i class="fas fa-exclamation-triangle"></i> Por favor, corrija los siguientes errores:</strong>
+                    <ul class="mb-0 mt-2" style="margin-left: 20px;">
+                        {% for field in form %}
+                            {% for error in field.errors %}
+                                <li>{{ field.label }}: {{ error }}</li>
+                            {% endfor %}
+                        {% endfor %}
+                        {% for error in form.non_field_errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="id_nombre"><i class="fas fa-tag"></i> Nombre del Repuesto <span style="color: red;">*</span></label>
+                            {{ form.nombre }}
+                            {% if form.nombre.errors %}
+                                <div class="text-danger small">{{ form.nombre.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="id_cantidad_stock"><i class="fas fa-boxes"></i> Cantidad en Stock <span style="color: red;">*</span></label>
+                            {{ form.cantidad_stock }}
+                            {% if form.cantidad_stock.errors %}
+                                <div class="text-danger small">{{ form.cantidad_stock.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="id_descripcion"><i class="fas fa-align-left"></i> Descripción</label>
+                    {{ form.descripcion }}
+                    {% if form.descripcion.errors %}
+                        <div class="text-danger small">{{ form.descripcion.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="id_foto"><i class="fas fa-image"></i> Foto del Repuesto</label>
+                    {{ form.foto }}
+                    {% if form.foto.errors %}
+                        <div class="text-danger small">{{ form.foto.errors }}</div>
+                    {% endif %}
+                    {% if repuesto_editar and repuesto_editar.foto %}
+                    <div class="mt-2">
+                        <img src="{{ repuesto_editar.foto.url }}" alt="{{ repuesto_editar.nombre }}" class="img-repuesto">
+                        <small class="text-muted d-block mt-2">Imagen actual</small>
+                    </div>
+                    {% endif %}
+                </div>
+                <button type="submit" name="guardar" value="1" class="btn-custom">
+                    <i class="fas fa-save"></i> {% if repuesto_editar %}Actualizar{% else %}Guardar{% endif %} Repuesto
+                </button>
+                {% if repuesto_editar %}
+                <a href="{% url 'repuestos' %}" class="btn-custom" style="background: #95a5a6; margin-left: 10px;">
+                    <i class="fas fa-times"></i> Cancelar
+                </a>
+                {% endif %}
+            </form>
+        </section>
+
+        <!-- Listado de repuestos -->
+        <section>
+            <h2><i class="fas fa-list"></i> Listado de Repuestos</h2>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar repuesto por nombre o descripción...">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="table-responsive">
+                <table class="table-custom" id="repuestosTable">
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-image"></i> Foto</th>
+                            <th><i class="fas fa-tag"></i> Nombre</th>
+                            <th><i class="fas fa-align-left"></i> Descripción</th>
+                            <th><i class="fas fa-boxes"></i> Stock</th>
+                            <th><i class="fas fa-cog"></i> Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for repuesto in repuestos %}
+                        <tr>
+                            <td>
+                                {% if repuesto.foto %}
+                                <img src="{{ repuesto.foto.url }}" alt="{{ repuesto.nombre }}" class="img-repuesto">
+                                {% else %}
+                                <div style="width: 60px; height: 60px; background: #ecf0f1; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-image" style="color: #95a5a6;"></i>
+                                </div>
+                                {% endif %}
+                            </td>
+                            <td><strong>{{ repuesto.nombre }}</strong></td>
+                            <td>{{ repuesto.descripcion|truncatewords:10|default:"Sin descripción" }}</td>
+                            <td>
+                                <span class="badge-stock {% if repuesto.cantidad_stock > 50 %}alto{% elif repuesto.cantidad_stock > 20 %}medio{% else %}bajo{% endif %}">
+                                    {{ repuesto.cantidad_stock }} unidades
+                                </span>
+                            </td>
+                            <td>
+                                <a href="{% url 'editar_repuesto' repuesto.id %}" class="btn-edit">
+                                    <i class="fas fa-edit"></i> Editar
+                                </a>
+                                <button type="button" class="btn-delete" onclick="confirmarEliminar({{ repuesto.id }}, '{{ repuesto.nombre }}')">
+                                    <i class="fas fa-trash"></i> Eliminar
+                                </button>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                <i class="fas fa-inbox"></i>
+                                <p>No hay repuestos registrados</p>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-3">
+                <small class="text-muted">Total de repuestos: <strong id="totalRepuestos">{{ repuestos|length }}</strong></strong></small>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de confirmación de eliminación -->
+    <div id="modalDelete" class="modal-delete">
+        <div class="modal-content-delete">
+            <h3><i class="fas fa-exclamation-triangle" style="color: #e74c3c;"></i> Confirmar Eliminación</h3>
+            <p>¿Está seguro de que desea eliminar el repuesto <strong id="nombreRepuestoEliminar"></strong>?</p>
+            <p class="text-muted"><small>Esta acción no se puede deshacer.</small></p>
+            <form method="POST" id="formEliminar">
+                {% csrf_token %}
+                <input type="hidden" name="repuesto_id" id="repuestoIdEliminar">
+                <input type="hidden" name="eliminar" value="1">
+                <div class="d-flex justify-content-end gap-2 mt-3">
+                    <button type="button" class="btn-custom" style="background: #95a5a6;" onclick="cerrarModal()">
+                        <i class="fas fa-times"></i> Cancelar
+                    </button>
+                    <button type="submit" class="btn-delete">
+                        <i class="fas fa-trash"></i> Eliminar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Agregar estilos a los campos del formulario
+            const formInputs = document.querySelectorAll('#repuestoForm input, #repuestoForm select, #repuestoForm textarea');
+            formInputs.forEach(input => {
+                if (input.type !== 'file' && input.type !== 'submit' && input.type !== 'button') {
+                    input.classList.add('form-control-custom');
+                }
+            });
+
+            // Funcionalidad de búsqueda
+            const searchInput = document.getElementById('searchInput');
+            const table = document.getElementById('repuestosTable');
+            const totalRepuestos = document.getElementById('totalRepuestos');
+            
+            if (searchInput && table) {
+                searchInput.addEventListener('keyup', function() {
+                    const filter = this.value.toLowerCase();
+                    const rows = table.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+                    let visibleCount = 0;
+                    
+                    for (let i = 0; i < rows.length; i++) {
+                        const row = rows[i];
+                        const text = row.textContent || row.innerText;
+                        
+                        if (text.toLowerCase().indexOf(filter) > -1) {
+                            row.style.display = '';
+                            visibleCount++;
+                        } else {
+                            row.style.display = 'none';
+                        }
+                    }
+                    
+                    if (totalRepuestos) {
+                        totalRepuestos.textContent = visibleCount;
+                    }
+                });
+            }
+
+            // Validación de cantidad
+            const cantidadInput = document.getElementById('id_cantidad_stock');
+            if (cantidadInput) {
+                cantidadInput.addEventListener('input', function() {
+                    if (this.value < 0) {
+                        this.setCustomValidity('La cantidad debe ser mayor o igual a 0');
+                    } else {
+                        this.setCustomValidity('');
+                    }
+                });
+            }
+
+            // Asegurar que los campos requeridos tengan el atributo required
+            const nombreInput = document.getElementById('id_nombre');
+            const cantidadStockInput = document.getElementById('id_cantidad_stock');
+            
+            if (nombreInput) {
+                nombreInput.setAttribute('required', 'required');
+                nombreInput.setAttribute('minlength', '1');
+            }
+            if (cantidadStockInput) {
+                cantidadStockInput.setAttribute('required', 'required');
+                cantidadStockInput.setAttribute('min', '0');
+            }
+
+            // Validación específica del formulario de repuestos
+            const form = document.getElementById('repuestoForm');
+            if (form) {
+                // Remover cualquier listener previo
+                const newForm = form.cloneNode(true);
+                form.parentNode.replaceChild(newForm, form);
+                
+                // Agregar listener al nuevo formulario
+                const repuestoForm = document.getElementById('repuestoForm');
+                repuestoForm.addEventListener('submit', function(e) {
+                    const nombre = document.getElementById('id_nombre')?.value;
+                    const cantidad = document.getElementById('id_cantidad_stock')?.value;
+                    
+                    // Validar que los campos requeridos tengan valores
+                    if (!nombre || nombre.trim() === '') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        alert('Por favor, ingrese un nombre para el repuesto.');
+                        document.getElementById('id_nombre').focus();
+                        return false;
+                    }
+                    
+                    if (!cantidad || cantidad === '' || parseFloat(cantidad) < 0) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        alert('Por favor, ingrese una cantidad válida (mayor o igual a 0).');
+                        document.getElementById('id_cantidad_stock').focus();
+                        return false;
+                    }
+                    
+                    // Si todo está bien, permitir el envío
+                    console.log('Formulario válido, enviando...');
+                    return true;
+                });
+            }
+        });
+
+        function confirmarEliminar(id, nombre) {
+            document.getElementById('repuestoIdEliminar').value = id;
+            document.getElementById('nombreRepuestoEliminar').textContent = nombre;
+            document.getElementById('modalDelete').style.display = 'block';
+        }
+
+        function cerrarModal() {
+            document.getElementById('modalDelete').style.display = 'none';
+        }
+
+        // Cerrar modal al hacer clic fuera
+        window.onclick = function(event) {
+            const modal = document.getElementById('modalDelete');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+
+</html>
